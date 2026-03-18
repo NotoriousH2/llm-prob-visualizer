@@ -4,7 +4,50 @@ HuggingFace 모델을 로컬에서 로드하여 **토큰별 확률 분포**를 �
 
 Chat 형식이나 Raw text를 입력하면 모델이 실제로 보는 토큰 시퀀스 위에 확률 히트맵, 엔트로피 그래프, 다음 토큰 예측 트리, 그리고 한 토큰씩 직접 골라가며 생성하는 **Interactive Rollout**까지 제공합니다.
 
+<p align="center">
+  <img src="docs/hero.png" alt="LLM Probability Visualizer" width="100%" />
+</p>
+
 ## 주요 기능
+
+<table>
+<tr>
+<td width="50%">
+
+### Token Heatmap + Probability Chart
+각 토큰을 확률에 따라 색상으로 표시. 클릭하면 해당 위치의 Top-K 대안을 바 차트로 확인. 아래에는 위치별 엔트로피 그래프도 함께 표시됩니다.
+
+<img src="docs/heatmap.png" alt="Token Heatmap" width="100%" />
+
+</td>
+<td width="50%">
+
+### Interactive Rollout
+Top-K 후보 중 직접 선택하거나 Auto 모드로 끝까지 생성. 중간 토큰 클릭 → 잘라서 다시 탐색하거나 Input으로 전송.
+
+<img src="docs/rollout.png" alt="Interactive Rollout" width="100%" />
+
+</td>
+</tr>
+<tr>
+<td>
+
+### Step Player
+토큰이 하나씩 추가되는 과정을 애니메이션으로 재생. 각 스텝마다 확률 분포를 실시간으로 확인할 수 있습니다.
+
+<img src="docs/step_player.png" alt="Step Player" width="100%" />
+
+</td>
+<td>
+
+### Chat Template 비교
+Chat 모드에서 원본 메시지 vs `chat_template` 적용된 실제 토큰 시퀀스를 나란히 비교. 특수 토큰이 하이라이트됩니다.
+
+<img src="docs/chat_template.png" alt="Chat Template Comparison" width="100%" />
+
+</td>
+</tr>
+</table>
 
 | 기능 | 설명 |
 |------|------|
