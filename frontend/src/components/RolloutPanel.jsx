@@ -257,8 +257,8 @@ export default function RolloutPanel({
               <button
                 key={i}
                 className={`rollout-candidate ${c.is_eos ? "eos" : ""}`}
-                onClick={() => !autoPlay && pickToken(c)}
-                disabled={autoPlay}
+                onClick={() => !autoPlay && !loading && pickToken(c)}
+                disabled={autoPlay || loading}
               >
                 <span className="rc-rank">#{i + 1}</span>
                 <span className="rc-token">{fmtToken(c.token_str)}</span>

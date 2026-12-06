@@ -161,7 +161,8 @@ if _dist.exists():
 
     @app.get("/{path:path}")
     async def serve_spa(path: str):
-        fp = _dist / path
-        if fp.exists() and fp.is_file():
+        # 요청 경로를 풀어서 dist 안에 있을 때만 파일로 준다. `..`·절대 경로로 dist 밖 파일을 읽지 못하게 한다.
+        fp = (_dist / path).resolve()
+        if fp.is_file() and _dist.resolve() in fp.parents:
             return FileResponse(str(fp))
         return FileResponse(str(_dist / "index.html"))
